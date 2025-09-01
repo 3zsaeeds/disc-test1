@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>اختبار DISC - إعداد: عبدالعزيز الشهري</title>
+  <style>
+    :root{
+      --bg:#f7f7fb; --card:#ffffff; --ink:#111827; --muted:#6b7280;
+      --accent:#2563eb; --accent-2:#4f46e5; --border:#e5e7eb;
+    }
+    html,body{height:100%}
+    body{
+      margin:0; font-family: system-ui, "Segoe UI", Roboto, "Noto Naskh Arabic", Arial;
+      background: var(--bg); color:var(--ink); line-height:1.6; -webkit-font-smoothing:antialiased;
+      direction:rtl;
+    }
+
+    /* ---------- Watermark ---------- */
+    .watermark {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      z-index: 0;
+      opacity: 0.08; /* شفافية */
+    }
+    .watermark .wm-text{
+      transform: rotate(-25deg);
+      font-size: clamp(34px, 8vw, 120px);
+      font-weight: 700;
+      color: #111;
+      text-align:center;
+      line-height:1;
+      letter-spacing: 2px;
+    }
+    .watermark .wm-email{
+      display:block;
+      font-size: clamp(12px, 1.6vw, 20px);
+      margin-top:10px;
+      font-weight:600;
+      opacity:0.9;
+    }
+
+    /* ---------- Page ---------- */
+    header{
+      background: linear-gradient(135deg,var(--accent),var(--accent-2));
+      color:white; padding:28px 14px 30px;
+      position:relative; z-index:2;
+    }
+    .wrap{max-width:1100px; margin:0 auto; padding:18px;}
+    h1{margin:0 0 6px; font-size:clamp(20px,4vw,34px)}
+    p.lead{margin:0; opacity:.95}
+    .card{background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px; box-shadow:0 8px 30px rgba(16,24,40,.04); margin:16px 0; position:relative; z-index:3}
+    .meta{display:grid; grid-template-columns: repeat(3,1fr); gap:10px}
+    label.small{font-size:13px; color:var(--muted); display:block; margin-bottom:6px}
+    input[type="text"], input[type="email"]{width:100%; padding:10px; border-radius:8px; border:1px solid var(--border)}
+    .table{width:100%; border-collapse:collapse}
+    .table th,.table td{padding:10px; border-bottom:1px solid var(--border); text-align:right}
+    .scale{font-size:12px; color:var(--muted)}
+    .radios{display:flex; gap:8px; justify-content:flex-end; align-items:center}
+    .actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px}
+    button{border:none; cursor:pointer; border-radius:10px; padding:10px 14px; background:var(--accent); color:white; font-weight:700}
+    button.secondary{background:#eef2ff;color:#312e81}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;border:1px solid var(--border);font-size:13px;color:var(--muted)}
+    .hidden{display:none}
+    .kpis{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:8px}
+    .kpi{background:#fafafc; border:1px solid var(--border); padding:10px; border-radius:10px}
+    .note{background:#fff7ed; border:1px solid #fed7aa; padding:10px; border-radius:8px; color:#7c2d12}
+    footer{font-size:13px; color:var(--muted); text-align:center; margin:18px 0 36px; position:relative; z-index:3}
+    .hr{height:1px; background:var(--border); margin:10px 0}
+    @media(min-width:900px){ .grid{display:grid; grid-template-columns:1.1fr .9fr; gap:16px} }
+  </style>
+</head>
+<body>
+  <!-- Watermark layer -->
+  <div class="watermark" aria-hidden="true">
+    <div class="wm-text">
+      عبدالعزيز الشهري
+      <span class="wm-email">salshahri@moh.gov.sa</span>
+    </div>
+  </div>
+
+  <header>
+    <div class="wrap">
+      <h1>اختبار DISC - تقييم أنماط السلوك</h1>
+      <p class="lead">يساعدك هذا الاختبار على فهم نمطك السلوكي عبر أربعة أبعاد: <strong>D</strong> الهيمنة، <strong>I</strong> التأثير، <strong>S</strong> الاستقرار، <strong>C</strong> الالتزام. النتيجة للوعي والتطوير، وليست أداة توظيف حصريّة.</p>
+    </div>
+  </header>
+
+  <div class="wrap grid" style="position:relative; z-index:3">
+    <section class="card" style="grid-column:1 / -1">
+      <!-- الإعداد فوق الجملة -->
+      <p style="text-align:right; font-weight:600; margin:0 0 8px">إعداد: عبدالعزيز الشهري – <a href="mailto:salshahri@moh.gov.sa">salshahri@moh.gov.sa</a></p>
+      <div class="hr"></div>
+
+      <h2 style="margin-top:6px">بيانات أساسية (اختياري)</h2>
+      <div class="meta" style="margin-top:8px">
+        <div>
+          <label class="small">الاسم</label>
+          <input id="name" type="text" placeholder="مثال: أحمد محمد">
+        </div>
+        <div>
+          <label class="small">الإدارة / القسم</label>
+          <input id="dept" type="text" placeholder="مثال: الموارد البشرية">
+        </div>
+        <div>
+          <label class="small">البريد الإلكتروني</label>
+          <input id="email" type="email" placeholder="example@domain.com">
+        </div>
+      </div>
+
+      <div class="hr"></div>
+      <p class="muted" style="text-align:right; color:var(--muted); margin:0 0 8px">أجب على كل عبارة من 1 (أبدًا) إلى 5 (دائمًا). حاول الإجابة وفقًا لسلوكك الغالب في العمل.</p>
+
+      <!-- الإعداد تحت الجملة -->
+      <div style="margin-top:8px; text-align:right; font-weight:600">إعداد: عبدالعزيز الشهري – <a href="mailto:salshahri@moh.gov.sa">salshahri@moh.gov.sa</a></div>
+    </section>
+
+    <section class="card">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px">
+        <h2 style="margin:0">التقدّم</h2>
+        <span class="pill" id="progress-pill">0 / 40 مكتملة</span>
+      </div>
+      <div class="note" style="margin-top:8px">لزيادة الدقّة، تحتوي بعض العبارات على صياغة عكسية (Reverse-Keyed). أجب بما يعكسك فعلًا.</div>
+      <div class="sticky-actions actions" style="margin-top:10px">
+        <button id="submitBtn" disabled>اعرض النتيجة</button>
+        <button id="resetBtn" class="secondary">إعادة الضبط</button>
+        <button id="printBtn" class="secondary">طباعة / حفظ PDF</button>
+      </div>
+    </section>
+
+    <section class="card" style="grid-column: 1 / -1">
+      <div style="overflow:auto; max-height:60vh; border:1px solid var(--border); border-radius:10px">
+        <table class="table" id="questionsTable">
+          <thead>
+            <tr>
+              <th style="width:42px">#</th>
+              <th>العبارة</th>
+              <th style="text-align:center">
+                <div class="scale">
+                  <span>1 أبدًا</span> &nbsp;
+                  <span>2 نادرًا</span> &nbsp;
+                  <span>3 أحيانًا</span> &nbsp;
+                  <span>4 غالبًا</span> &nbsp;
+                  <span>5 دائمًا</span>
+                </div>
+              </th>
+            </tr>
+          </thead>
+          <tbody id="qbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- نتائج -->
+    <section id="resultsCard" class="card hidden" style="grid-column:1 / -1">
+      <h2>نتيجتك</h2>
+      <div class="kpis">
+        <div class="kpi"><h3 id="kpiD">-</h3><p>D الهيمنة</p></div>
+        <div class="kpi"><h3 id="kpiI">-</h3><p>I التأثير</p></div>
+        <div class="kpi"><h3 id="kpiS">-</h3><p>S الاستقرار</p></div>
+        <div class="kpi"><h3 id="kpiC">-</h3><p>C الالتزام</p></div>
+      </div>
+
+      <div class="results">
+        <div class="bars" id="bars"></div>
+      </div>
+
+      <div id="topProfile" class="card" style="margin-top:14px; background:#fbfbff">
+        <h3 style="margin-top:0">الوصف المختصر لنمطك</h3>
+        <div id="profileText">—</div>
+        <div class="badges" id="badges"></div>
+      </div>
+
+      <div class="actions" style="margin-top:10px">
+        <button id="copyCsv" class="secondary">نسخ صف CSV (لـ Excel)</button>
+        <button id="downloadJson" class="secondary">تنزيل JSON</button>
+      </div>
+      <p class="muted" style="margin-top:8px">ملاحظة: لا يتم إرسال بياناتك إلى أي خادم في هذا الإصدار. كل الحسابات تتم على جهازك. لحفظ نسخة، استخدم الأزرار أعلاه.</p>
+    </section>
+
+    <section class="card" style="grid-column:1 / -1">
+      <h2>تفسير الأبعاد الأربعة بإيجاز</h2>
+      <ul style="text-align:right">
+        <li><strong>D الهيمنة:</strong> توجيه للنتائج، سرعة القرار، الجرأة.</li>
+        <li><strong>I التأثير:</strong> تواصل، إقناع، حماس وعلاقات.</li>
+        <li><strong>S الاستقرار:</strong> تعاون، صبر، تماسك ووتيرة ثابتة.</li>
+        <li><strong>C الالتزام:</strong> دقة، معايير، تحليل وتخطيط.</li>
+      </ul>
+      <p class="muted" style="text-align:right">هذا الاختبار مستوحى من نموذج DISC العام للأبحاث الأكاديمية. لا يستخدم أي محتوى مملوك لجهات تجارية.</p>
+    </section>
+  </div>
+
+  <footer>
+    جميع الحقوق محفوظة © عبدالعزيز الشهري — <a href="mailto:salshahri@moh.gov.sa">salshahri@moh.gov.sa</a>
+  </footer>
+
+<script>
+/* === أسئلة الاختبار (40 عبارة) مع البُعد وعكسية بعض العبارات === */
+const ITEMS = [
+  // D (10)
+  {t:"أتخذ القرارات بسرعة.", f:"D"},
+  {t:"أستمتع بتحمّل المسؤولية وقيادة الآخرين.", f:"D"},
+  {t:"أقبل المخاطر لتحقيق النتائج.", f:"D"},
+  {t:"أواجه المشكلات مباشرة دون تردد.", f:"D"},
+  {t:"أفضل المنافسة على التعاون.", f:"D"},
+  {t:"أعبّر عن رأيي حتى لو كان مخالفًا.", f:"D"},
+  {t:"أفضل أن أترك القرارات لغيري.", f:"D", r:true},
+  {t:"أركّز على النتائج حتى مع قيود الوقت.", f:"D"},
+  {t:"ضيق الوقت يحفّزني بدل أن يربكني.", f:"D"},
+  {t:"أفضل أن أكون صاحب القرار الأخير.", f:"D"},
+
+  // I (10)
+  {t:"أتعرّف بسرعة على أشخاص جدد.", f:"I"},
+  {t:"أعبّر بحماس عند التحدث.", f:"I"},
+  {t:"أحب العمل ضمن شبكات وعلاقات واسعة.", f:"I"},
+  {t:"أفضّل العرض الشفهي على التقارير المكتوبة.", f:"I"},
+  {t:"أشعر بالملل عند الأعمال الروتينية.", f:"I"},
+  {t:"أجيد إقناع الآخرين بأفكاري.", f:"I"},
+  {t:"أستمد طاقتي من التفاعل الاجتماعي.", f:"I"},
+  {t:"أفضل البدء قبل اكتمال كل التفاصيل.", f:"I"},
+  {t:"أفضل العمل وحدي دون تواصل كثير.", f:"I", r:true},
+  {t:"أحب البيئة العملية المرِحة.", f:"I"},
+
+  // S (10)
+  {t:"أحافظ على هدوئي في المواقف الصعبة.", f:"S"},
+  {t:"أُفضّل الاستقرار على التغيير المفاجئ.", f:"S"},
+  {t:"أتجنب الصراع وأبحث عن التوافق.", f:"S"},
+  {t:"أستمع جيدًا قبل أن أتحدث.", f:"S"},
+  {t:"أحبّ مساعدة زملائي ودعمهم.", f:"S"},
+  {t:"ألتزم بالإجراءات المتفق عليها.", f:"S"},
+  {t:"أحتاج وقتًا كافيًا قبل اتخاذ القرار.", f:"S"},
+  {t:"أفضل وتيرة عمل ثابتة ومتوقعة.", f:"S"},
+  {t:"التغييرات المفاجئة تربكني.", f:"S"},
+  {t:"أفضل التغيير السريع على الاستقرار.", f:"S", r:true},
+
+  // C (10)
+  {t:"أتحقق مرتين من دقة عملي.", f:"C"},
+  {t:"أفضل القرارات المبنية على البيانات.", f:"C"},
+  {t:"ألاحظ التفاصيل التي قد يغفلها الآخرون.", f:"C"},
+  {t:"أفضّل قواعد واضحة وإجراءات محددة.", f:"C"},
+  {t:"أراجع المعايير قبل تسليم العمل.", f:"C"},
+  {t:"أفضّل الوقت الكافي للتخطيط.", f:"C"},
+  {t:"أتجنب المجازفة عندما تكون المعلومات ناقصة.", f:"C"},
+  {t:"أستخدم قوائم وتتبّع للمهام.", f:"C"},
+  {t:"أكتب ملاحظات توثّق ما تم الاتفاق عليه.", f:"C"},
+  {t:"لا تهمني التفاصيل الصغيرة.", f:"C", r:true}
+];
+
+const MAX_PER_FACTOR = 10 * 5;
+const STORAGE_KEY = "disc_ar_answers_v1";
+
+function el(tag, attrs={}, children=[]){ const e=document.createElement(tag); for(const [k,v] of Object.entries(attrs)){ if(k==='class') e.className=v; else if(k==='html') e.innerHTML=v; else e.setAttribute(k,v);} (Array.isArray(children)?children:[children]).forEach(c=>{ if(c===null||c===undefined) return; if(typeof c==='string') e.appendChild(document.createTextNode(c)); else e.appendChild(c);}); return e; }
+
+function saveProgress(){
+  const data = { name:document.getElementById("name").value||"", dept:document.getElementById("dept").value||"", email:document.getElementById("email").value||"", answers:getAnswers() };
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+function loadProgress(){ try{ return JSON.parse(localStorage.getItem(STORAGE_KEY)||"null"); }catch(e){return null;} }
+
+function getAnswers(){ const ans=[]; for(let i=0;i<ITEMS.length;i++){ const chosen=document.querySelector(`input[name="q${i}"]:checked`); ans.push(chosen?Number(chosen.value):null); } return ans; }
+function setAnswers(ans){ if(!ans) return; ans.forEach((v,i)=>{ if(v===null) return; const inp=document.querySelector(`input[name="q${i}"][value="${v}"]`); if(inp) inp.checked=true; }); updateProgress(); }
+
+function updateProgress(){ const ans=getAnswers(); const done=ans.filter(v=>v!==null).length; document.getElementById("progress-pill").textContent = `${done} / ${ITEMS.length} مكتملة`; document.getElementById("submitBtn").disabled = done !== ITEMS.length; }
+
+function renderQuestions(){
+  const tbody = document.getElementById("qbody");
+  ITEMS.forEach((q, idx)=>{
+    const tr = el("tr", {}, [
+      el("td", {}, [String(idx+1)]),
+      el("td", {}, [el("div", {class:"qtext"}, [q.t]), el("div", {class:"muted", html:`البعد: <strong>${q.f}</strong>${q.r?" • صياغة عكسية":""}`})]),
+      el("td", {}, [
+        el("div", {class:"radios", role:"group", "aria-label":"مقياس التكرار"}, [
+          ...[1,2,3,4,5].map(v=>{
+            const id = `q${idx}_${v}`;
+            return el("label", {}, [
+              el("input",{type:"radio", name:`q${idx}`, id, value:String(v)}),
+              el("span", {}, [String(v)])
+            ]);
+          })
+        ])
+      ])
+    ]);
+    tbody.appendChild(tr);
+  });
+
+  document.querySelectorAll('input[type="radio"]').forEach(inp=>{
+    inp.addEventListener('change', ()=>{ updateProgress(); saveProgress(); });
+  });
+  ["name","dept","email"].forEach(id=>{
+    const e=document.getElementById(id);
+    e.addEventListener("input", saveProgress);
+  });
+}
+
+function score(answers){
+  const res={D:0,I:0,S:0,C:0}; const detail=[];
+  answers.forEach((v,i)=>{
+    const it=ITEMS[i];
+    let s=Number(v);
+    if(it.r) s = 6 - s;
+    res[it.f] += s;
+    detail.push({index:i+1, factor:it.f, raw:Number(v), applied:s, reversed:!!it.r});
+  });
+  return {res, detail};
+}
+
+function factorLabel(f){ return {"D":"D • الهيمنة","I":"I • التأثير","S":"S • الاستقرار","C":"C • الالتزام"}[f] || f; }
+function factorColor(f){ return {"D":"#ef4444","I":"#22c55e","S":"#06b6d4","C":"#a855f7"}[f] || "#2563eb"; }
+
+function buildBars(res){
+  const bars=document.getElementById("bars"); bars.innerHTML="";
+  Object.entries(res).forEach(([f,val])=>{
+    const pct = Math.round((val / MAX_PER_FACTOR) * 100);
+    const b = el("div", {class:"bar"}, [
+      el("div", {style:`width:${Math.max(2,pct)}%; background:${factorColor(f)}; height:36px; border-radius:8px;`}, [""]),
+      el("div", {class:"label", style:"position:relative; display:flex; justify-content:space-between; padding:6px 10px; font-weight:700; color:#111;"}, [
+        el("span", {}, [factorLabel(f)]),
+        el("span", {}, [`${val} / ${MAX_PER_FACTOR} (${pct}%)`])
+      ])
+    ]);
+    bars.appendChild(b);
+  });
+}
+
+function topCombo(res){
+  const entries = Object.entries(res).sort((a,b)=>b[1]-a[1]);
+  return {top1:entries[0][0], top2:entries[1][0], key: entries[0][0]+entries[1][0]};
+}
+
+const DESCRIPTIONS = {
+  "DD":"قائد حازم موجّه للنتائج. يزدهر في القرارات السريعة وتحمل المسؤولية.",
+  "DI":"حازم ومؤثّر؛ يمزج بين الجرأة والكاريزما. مناسب للأدوار التي تتطلب دفعًا وحشدًا للآخرين.",
+  "DS":"حازم مع حسّ تعاون؛ يوازن بين النتائج والانسجام. مناسب لقيادة الفرق التشغيلية.",
+  "DC":"حازم دقيق؛ يربط السرعة بالجودة. مناسب لقيادة المشاريع المعقّدة والحوكمة.",
+  "ID":"مؤثّر موجه للإنجاز؛ يبني الزخم ويقود بالحماس.",
+  "II":"اجتماعي وكاريزمي؛ ممتاز في بناء العلاقات والعروض والإقناع.",
+  "IS":"مؤثّر متّزن؛ تواصل دافئ مع حس تعاون عالٍ.",
+  "IC":"مؤثّر منظّم؛ يجمع الشغف مع منهجية واضحة.",
+  "SD":"متّزن ذو حزم عند الحاجة؛ يقدّر الاستقرار مع القدرة على الحسم.",
+  "SI":"متّزن اجتماعي؛ يشيع الطمأنينة ويبني الثقة.",
+  "SS":"متّزن تعاوني صبور؛ مثالي لدعم العمليات وخدمة العملاء.",
+  "SC":"متّزن منهجي؛ يضمن السلاسة والاتساق والجودة.",
+  "CD":"منهجي حازم؛ دقيق وسريع توجيهًا للنتائج.",
+  "CI":"منهجي مؤثّر؛ يمزج التحليل مع مهارات العرض.",
+  "CS":"منهجي متّزن؛ يفضّل التخطيط والتنفيذ المتدرّج.",
+  "CC":"تحليلي دقيق؛ معيار الجودة والالتزام."
+};
+
+const TIPS = {
+  "D":["امنحك الأهداف الواضحة والمقاييس؛ اختصر التفاصيل غير المهمة.","وفّر لك صلاحيات ومساحة قرار لتنجز بسرعة.","تقبّل صراحتك ولكن ذكّر بأثر الاندفاع على الفريق."],
+  "I":["ابدأ بالتواصل الودّي ثم انتقل للموضوع.","استخدم الأمثلة والقصص والعرض الشفهي.","دعْه يشارك ويؤثّر؛ حدد مواعيد نهائية لتقليل التسويف."],
+  "S":["قدّم التغيير بخطوات تدريجية وبلا مفاجآت.","أظهر التقدير والتطمين وامنح وقتًا كافيًا للقرار.","شجّع على التعبير عن الرأي في بيئة آمنة."],
+  "C":["وفّر بيانات ومعايير واضحة وتعريفًا للجودة.","اتفق على إجراءات وخطوات قبل البدء.","أعطِ وقتًا للتخطيط والتحقق وقلّل الغموض."]
+};
+
+function buildProfile(res){
+  const {top1, top2, key} = topCombo(res);
+  const text = DESCRIPTIONS[key] || DESCRIPTIONS[top1+top1];
+  document.getElementById("profileText").textContent = text;
+  const badges = document.getElementById("badges"); badges.innerHTML = "";
+  [top1, top2].forEach(f=>{
+    const tipList = TIPS[f] || [];
+    const wrap = el("div", {class:"kpi", style:"min-width:260px"}, [
+      el("h3", {style:`margin:0 0 6px 0; color:${factorColor(f)}`}, [factorLabel(f)]),
+      el("ul", {}, tipList.map(s=>el("li", {}, [s])))
+    ]);
+    badges.appendChild(wrap);
+  });
+}
+
+function updateKPIs(res){
+  document.getElementById("kpiD").textContent = res.D;
+  document.getElementById("kpiI").textContent = res.I;
+  document.getElementById("kpiS").textContent = res.S;
+  document.getElementById("kpiC").textContent = res.C;
+}
+
+function toCSVRow(meta,res){
+  const dt = new Date().toISOString();
+  const arr=[dt,meta.name||"",meta.dept||"",meta.email||"",res.D,res.I,res.S,res.C];
+  return arr.map(x=>String(x).replaceAll('"','""')).map(x=>`"${x}"`).join(",");
+}
+
+function download(filename,content,type="application/json"){
+  const blob=new Blob([content],{type}); const url=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=url; a.download=filename; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+}
+
+function init(){
+  renderQuestions();
+  const saved = loadProgress();
+  if(saved){ document.getElementById("name").value=saved.name||""; document.getElementById("dept").value=saved.dept||""; document.getElementById("email").value=saved.email||""; setAnswers(saved.answers||[]); } else { updateProgress(); }
+
+  document.getElementById("resetBtn").addEventListener("click", ()=>{
+    if(confirm("هل تريد إعادة ضبط جميع الإجابات؟")){ localStorage.removeItem(STORAGE_KEY); document.querySelectorAll('input[type=\"radio\"]').forEach(r=>r.checked=false); ["name","dept","email"].forEach(id=>document.getElementById(id).value=""); updateProgress(); document.getElementById("resultsCard").classList.add("hidden"); window.scrollTo({top:0,behavior:"smooth"}); }
+  });
+  document.getElementById("printBtn").addEventListener("click", ()=>window.print());
+
+  document.getElementById("submitBtn").addEventListener("click", ()=>{
+    const answers = getAnswers();
+    if(answers.some(v=>v===null)){ alert("الرجاء إكمال جميع العبارات."); return; }
+    const {res, detail} = score(answers);
+    updateKPIs(res); buildBars(res); buildProfile(res);
+    document.getElementById("resultsCard").classList.remove("hidden");
+    saveProgress(); document.getElementById("resultsCard").scrollIntoView({behavior:"smooth"});
+  });
+
+  document.getElementById("copyCsv").addEventListener("click", async ()=>{
+    const meta={ name:document.getElementById("name").value||"", dept:document.getElementById("dept").value||"", email:document.getElementById("email").value||""};
+    const answers=getAnswers(); const {res}=score(answers); const row = toCSVRow(meta,res);
+    try{ await navigator.clipboard.writeText(row); alert("تم نسخ صف CSV — الصقه في Excel."); }catch(e){ alert("لم يتم النسخ تلقائيًا. سيُحمَّل ملف CSV."); download("disc_row.csv", row, "text/csv"); }
+  });
+
+  document.getElementById("downloadJson").addEventListener("click", ()=>{
+    const meta={ name:document.getElementById("name").value||"", dept:document.getElementById("dept").value||"", email:document.getElementById("email").value||""};
+    const answers=getAnswers(); const {res, detail} = score(answers);
+    const payload={meta, results:res, detail, model:"DISC (Arabic) v1.0", items:ITEMS.length, maxPerFactor:MAX_PER_FACTOR, generatedAt:new Date().toISOString()};
+    download("disc_result.json", JSON.stringify(payload, null, 2));
+  });
+}
+document.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>
